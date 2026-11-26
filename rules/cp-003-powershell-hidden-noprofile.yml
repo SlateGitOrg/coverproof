@@ -1,0 +1,16 @@
+title: PowerShell with no profile and a hidden window
+id: CP-003
+status: test
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains|all:
+      - '-nop'
+      - 'hidden'
+  condition: selection
+tags:
+  - attack.execution
+  - attack.t1059.001

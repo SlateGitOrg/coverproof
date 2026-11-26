@@ -1,0 +1,16 @@
+title: rundll32 running script through mshtml
+id: CP-019
+status: test
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains:
+      - 'javascript:'
+      - 'mshtml,RunHTMLApplication'
+  condition: selection
+tags:
+  - attack.defense_evasion
+  - attack.t1218.011

@@ -1,0 +1,12 @@
+title: Beacon-style URI path in proxy logs
+id: CP-014
+status: test
+logsource:
+  category: proxy
+detection:
+  selection:
+    UrlPath|re: '^/(api|v\d)/(beacon|poll|checkin)/[0-9a-f]{8,}'
+  condition: selection
+tags:
+  - attack.command_and_control
+  - attack.t1071.001

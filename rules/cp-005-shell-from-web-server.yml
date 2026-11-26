@@ -1,0 +1,19 @@
+title: Shell spawned by a web server process
+id: CP-005
+status: stable
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+      - '/sh'
+      - '/bash'
+    ParentImage|endswith:
+      - '/apache2'
+      - '/nginx'
+      - '/php-fpm'
+  condition: selection
+tags:
+  - attack.execution
+  - attack.t1059.004

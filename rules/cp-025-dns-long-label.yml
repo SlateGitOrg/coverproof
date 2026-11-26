@@ -1,0 +1,12 @@
+title: DNS query with a very long machine-generated label
+id: CP-025
+status: test
+logsource:
+  category: dns
+detection:
+  selection:
+    QueryName|re: '^[a-z0-9]{40,}\.'
+  condition: selection
+tags:
+  - attack.command_and_control
+  - attack.t1071.004

@@ -1,0 +1,3 @@
+{"@timestamp":"2026-03-09T10:00:00Z","stream":"dns","host":{"name":"WIN-COR-004"},"dns":{"question":{"name":"mfrggzdfmztwq2lknnwg23tpobyxe43uov3ho6dzpiwq.t.c2.example.test","type":"A"}}}
+{"@timestamp":"2026-03-09T10:01:00Z","stream":"dns","host":{"name":"WIN-COR-004"},"dns":{"question":{"name":"gezdgnbvgy3tqojqgezdgnbvgy3tqojqgezdgnbvgy3tqojq.t.c2.example.test","type":"A"}}}
+{"@timestamp":"2026-03-09T10:02:00Z","stream":"dns","host":{"name":"WIN-COR-004"},"dns":{"question":{"name":"nb2hi4dthixs653xo4xgs3dmmuxgg33n.t.c2.example.test","type":"A"}}}

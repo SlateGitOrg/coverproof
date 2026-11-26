@@ -1,0 +1,16 @@
+title: Remote interactive logon not brokered by the jump host service
+id: CP-029
+status: test
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 10
+  filter_jump:
+    SubjectUserSid: 'S-1-5-21-1004336348-1177238915-682003330-1107'
+  condition: selection and not filter_jump
+tags:
+  - attack.lateral_movement
+  - attack.t1021.001

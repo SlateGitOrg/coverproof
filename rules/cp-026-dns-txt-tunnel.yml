@@ -1,0 +1,13 @@
+title: TXT query to a long encoded name
+id: CP-026
+status: test
+logsource:
+  category: dns
+detection:
+  selection:
+    QueryType: 'TXT'
+    QueryName|re: '^[a-z0-9-]{30,}\.[a-z0-9.-]+$'
+  condition: selection
+tags:
+  - attack.command_and_control
+  - attack.t1572

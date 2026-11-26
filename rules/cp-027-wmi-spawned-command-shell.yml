@@ -1,0 +1,14 @@
+title: Command shell spawned by the WMI provider host
+id: CP-027
+status: experimental
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\cmd.exe'
+    ParentImagePath|endswith: '\wmiprvse.exe'
+  condition: selection
+tags:
+  - attack.execution
+  - attack.t1047

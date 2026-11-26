@@ -1,0 +1,16 @@
+title: POST to a paste or anonymous file-sharing site
+id: CP-017
+status: stable
+logsource:
+  category: proxy
+detection:
+  selection:
+    Method: 'POST'
+    DestinationDomain|endswith:
+      - 'pastebin.com'
+      - 'transfer.sh'
+      - 'anonfiles.com'
+  condition: selection
+tags:
+  - attack.exfiltration
+  - attack.t1567

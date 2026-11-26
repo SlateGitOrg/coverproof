@@ -1,0 +1,15 @@
+title: Scripting HTTP client user agent in proxy logs
+id: CP-013
+status: stable
+logsource:
+  category: proxy
+detection:
+  selection:
+    UserAgent|contains:
+      - 'python-requests'
+      - 'go-http-client'
+      - 'curl/'
+  condition: selection
+tags:
+  - attack.command_and_control
+  - attack.t1071.001

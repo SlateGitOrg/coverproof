@@ -1,0 +1,16 @@
+title: sudo run with user id -1
+id: CP-008
+status: stable
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '/sudo'
+    CommandLine|contains:
+      - '-u#-1'
+      - '-u #-1'
+  condition: selection
+tags:
+  - attack.privilege_escalation
+  - attack.t1548.003

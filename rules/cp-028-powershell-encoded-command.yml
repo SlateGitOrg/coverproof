@@ -1,0 +1,16 @@
+title: PowerShell started with an encoded command
+id: CP-028
+status: experimental
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\powershell'
+    CommandLine|contains:
+      - '-enc'
+      - '-encodedcommand'
+  condition: selection
+tags:
+  - attack.defense_evasion
+  - attack.t1027

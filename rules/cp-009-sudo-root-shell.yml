@@ -1,0 +1,19 @@
+title: sudo used to open a root shell
+id: CP-009
+status: test
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  sel_su:
+    Image|endswith: '/sudo'
+    CommandLine|contains: 'sudo su'
+  sel_shell:
+    Image|endswith: '/sudo'
+    CommandLine|contains:
+      - 'sudo -s'
+      - 'sudo bash'
+  condition: 1 of sel_*
+tags:
+  - attack.privilege_escalation
+  - attack.t1548.003

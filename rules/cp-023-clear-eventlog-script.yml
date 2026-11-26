@@ -1,0 +1,14 @@
+title: Event log cleared from PowerShell
+id: CP-023
+status: stable
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection:
+    EventID: 4104
+    ScriptBlockText|contains: 'Clear-EventLog'
+  condition: selection
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001

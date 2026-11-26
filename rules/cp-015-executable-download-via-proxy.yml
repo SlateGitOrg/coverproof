@@ -1,0 +1,17 @@
+title: Executable or script downloaded through the proxy
+id: CP-015
+status: stable
+logsource:
+  category: proxy
+detection:
+  selection:
+    Method: 'GET'
+    UrlPath|endswith:
+      - '.exe'
+      - '.dll'
+      - '.ps1'
+      - '.scr'
+  condition: selection
+tags:
+  - attack.command_and_control
+  - attack.t1105

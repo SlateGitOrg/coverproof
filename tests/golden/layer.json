@@ -1,0 +1,210 @@
+{
+  "name": "coverproof effective coverage",
+  "versions": {
+    "attack": "15",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Score = 100 x lowest field fill x host coverage of the best rule that is onboarded, populated, fires on its emulation sample and is silent on the baseline.",
+  "gradient": {
+    "colors": [
+      "#ff6666",
+      "#ffe766",
+      "#8ec843"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1003",
+      "tactic": "credential-access",
+      "score": 55.0,
+      "comment": "covered: 1 of 1 listed sub-techniques covered",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003.001",
+      "tactic": "credential-access",
+      "score": 55.0,
+      "comment": "degraded via CP-020: min field fill 55.0%, host coverage 100.0%; CommandLine (process.command_line) is populated on 55.0% of win_process events; below 90% in OU Stores 0.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "tactic": "lateral-movement",
+      "score": 0.0,
+      "comment": "noisy (CP-029): fires on 49 of 400 benign win_security baseline events",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "defense-evasion",
+      "score": 0.0,
+      "comment": "unvalidated (CP-028): does not fire on any of 3 T1027 emulation events; nearest miss: selection: Image|endswith: '\\\\powershell' does not match 'C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe'",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1047",
+      "tactic": "execution",
+      "score": 0.0,
+      "comment": "broken (CP-027): field ParentImagePath never occurs in win_process, so the rule can never match",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053",
+      "tactic": "persistence",
+      "score": 75.0,
+      "comment": "covered: 2 of 2 listed sub-techniques covered",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.003",
+      "tactic": "persistence",
+      "score": 95.0,
+      "comment": "validated via CP-006: min field fill 100.0%, host coverage 95.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 55.0,
+      "comment": "degraded via CP-022: min field fill 55.0%, host coverage 100.0%; CommandLine (process.command_line) is populated on 55.0% of win_process events; below 90% in OU Stores 0.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059",
+      "tactic": "execution",
+      "score": 63.3,
+      "comment": "partial: 2 of 3 listed sub-techniques covered",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 95.0,
+      "comment": "validated via CP-001: min field fill 95.0%, host coverage 100.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.004",
+      "tactic": "execution",
+      "score": 95.0,
+      "comment": "validated via CP-004: min field fill 100.0%, host coverage 95.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070",
+      "tactic": "defense-evasion",
+      "score": 70.0,
+      "comment": "covered: 1 of 1 listed sub-techniques covered",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.001",
+      "tactic": "defense-evasion",
+      "score": 70.0,
+      "comment": "degraded via CP-023: min field fill 100.0%, host coverage 70.0%; stream win_powershell reaches 70 of 100 windows hosts (70.0%)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1071",
+      "tactic": "command-and-control",
+      "score": 45.0,
+      "comment": "partial: 1 of 2 listed sub-techniques covered",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 90.0,
+      "comment": "validated via CP-014: min field fill 100.0%, host coverage 90.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1071.004",
+      "tactic": "command-and-control",
+      "score": 0.0,
+      "comment": "blind (CP-025): log source dns (category=dns) is declared but not onboarded, so CP-025 sees no events",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "score": 95.0,
+      "comment": "validated via CP-016: min field fill 100.0%, host coverage 95.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110",
+      "tactic": "credential-access",
+      "score": 50.0,
+      "comment": "partial: 1 of 2 listed sub-techniques covered",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1110.001",
+      "tactic": "credential-access",
+      "score": 100.0,
+      "comment": "validated via CP-010: min field fill 100.0%, host coverage 100.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218",
+      "tactic": "defense-evasion",
+      "score": 95.0,
+      "comment": "covered: 1 of 1 listed sub-techniques covered",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.011",
+      "tactic": "defense-evasion",
+      "score": 95.0,
+      "comment": "validated via CP-018: min field fill 95.0%, host coverage 100.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548",
+      "tactic": "privilege-escalation",
+      "score": 95.0,
+      "comment": "covered: 1 of 1 listed sub-techniques covered",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548.003",
+      "tactic": "privilege-escalation",
+      "score": 95.0,
+      "comment": "validated via CP-008: min field fill 100.0%, host coverage 95.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1550",
+      "tactic": "lateral-movement",
+      "score": 100.0,
+      "comment": "covered: 1 of 1 listed sub-techniques covered",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1550.002",
+      "tactic": "lateral-movement",
+      "score": 100.0,
+      "comment": "validated via CP-012: min field fill 100.0%, host coverage 100.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1567",
+      "tactic": "exfiltration",
+      "score": 90.0,
+      "comment": "validated via CP-017: min field fill 100.0%, host coverage 90.0%",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1572",
+      "tactic": "command-and-control",
+      "score": 0.0,
+      "comment": "blind (CP-026): log source dns (category=dns) is declared but not onboarded, so CP-026 sees no events",
+      "enabled": true
+    }
+  ]
+}

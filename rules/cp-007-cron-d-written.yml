@@ -1,0 +1,20 @@
+title: File written into /etc/cron.d
+id: CP-007
+status: test
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+      - '/tee'
+      - '/cp'
+      - '/mv'
+      - '/bash'
+      - '/sh'
+  selection_arg:
+    CommandLine|contains: '/etc/cron.d/'
+  condition: selection_img and selection_arg
+tags:
+  - attack.persistence
+  - attack.t1053.003

@@ -1,0 +1,67 @@
+# Data-source registry: each Sigma logsource maps to one telemetry stream and an alias table
+# (rule field name -> dotted path in the telemetry). `onboarded: false` declares a source that
+# rules refer to but that no collector feeds yet.
+sources:
+  - id: windows-process-creation
+    match: {product: windows, category: process_creation}
+    stream: win_process
+    platform: windows
+    aliases:
+      EventID: event.code
+      Image: process.executable
+      CommandLine: process.command_line
+      ParentImage: process.parent.executable
+      User: user.name
+
+  - id: windows-security
+    match: {product: windows, service: security}
+    stream: win_security
+    platform: windows
+    aliases:
+      EventID: event.code
+      LogonType: logon.type
+      LogonProcessName: logon.process
+      AuthenticationPackageName: logon.auth_package
+      KeyLength: logon.key_length
+      SubStatus: logon.sub_status
+      IpAddress: source.ip
+      TargetUserName: target.user
+      # SubjectUserSid is deliberately not aliased: the telemetry calls it subject.sid.
+
+  - id: windows-powershell-script-block
+    match: {product: windows, category: ps_script}
+    stream: win_powershell
+    platform: windows
+    aliases:
+      EventID: event.code
+      ScriptBlockText: powershell.script_block_text
+
+  - id: linux-auditd-execve
+    match: {product: linux, category: process_creation}
+    stream: linux_auditd
+    platform: linux
+    aliases:
+      Image: process.executable
+      CommandLine: process.args
+      ParentImage: process.parent.executable
+      User: user.name
+
+  - id: web-proxy
+    match: {category: proxy}
+    stream: web_proxy
+    platform: any
+    aliases:
+      Method: http.request.method
+      DestinationDomain: url.domain
+      UrlPath: url.path
+      Url: url.full
+      UserAgent: user_agent.original
+
+  - id: dns
+    match: {category: dns}
+    stream: dns
+    platform: any
+    onboarded: false
+    aliases:
+      QueryName: dns.question.name
+      QueryType: dns.question.type

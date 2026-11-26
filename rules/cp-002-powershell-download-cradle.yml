@@ -1,0 +1,16 @@
+title: PowerShell script block downloads content from the network
+id: CP-002
+status: stable
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection:
+    EventID: 4104
+    ScriptBlockText|contains:
+      - 'DownloadString'
+      - 'DownloadFile'
+  condition: selection
+tags:
+  - attack.execution
+  - attack.t1059.001

@@ -1,0 +1,17 @@
+title: Crontab edited or replaced from a file
+id: CP-006
+status: stable
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  sel_binary:
+    Image|endswith: '/crontab'
+  sel_arguments:
+    CommandLine|contains:
+      - 'crontab -e'
+      - 'crontab /tmp/'
+  condition: all of them
+tags:
+  - attack.persistence
+  - attack.t1053.003
